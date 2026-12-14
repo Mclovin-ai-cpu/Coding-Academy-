@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6fb">
+<meta name="description" content="Modul der Coding Academy: Wie künstliche Intelligenz in der Medizin eingesetzt wird – mit Studienlage, Fallgeschichten und Quiz.">
+<title>KI in der Medizin · Med-Modul</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6fb;--surface:#fff;--surface2:#eef1f7;--text:#0f172a;--muted:#5b6b82;--line:#e2e8f0;
+  --accent:#0f766e;--accent-soft:#e3f4f1;--accent-ink:#fff;
+  --ok:#15803d;--ok-soft:#e8f7ee;--err:#b91c1c;--err-soft:#fdecec;--warn:#b45309;--warn-soft:#fff4e0;
+  --quote:#4f46e5;--quote-soft:#eef0ff;
+  --shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.06);
+  --sans:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --serif:"IBM Plex Serif",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0b1020;--surface:#121a2e;--surface2:#1a2440;--text:#e6edf7;--muted:#93a3bf;--line:#26324f;
+  --accent:#2dd4bf;--accent-soft:#0f2e2c;--accent-ink:#042f2e;
+  --ok:#4ade80;--ok-soft:#12301f;--err:#f87171;--err-soft:#3a1616;--warn:#fbbf24;--warn-soft:#33270b;
+  --quote:#a5b4fc;--quote-soft:#1d2350;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b1020;--surface:#121a2e;--surface2:#1a2440;--text:#e6edf7;--muted:#93a3bf;--line:#26324f;
+  --accent:#2dd4bf;--accent-soft:#0f2e2c;--accent-ink:#042f2e;
+  --ok:#4ade80;--ok-soft:#12301f;--err:#f87171;--err-soft:#3a1616;--warn:#fbbf24;--warn-soft:#33270b;
+  --quote:#a5b4fc;--quote-soft:#1d2350;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.65 var(--sans)}
+button{font:inherit;color:inherit}
+a{color:var(--accent)}
+h1,h2,h3{line-height:1.25;margin:0}
+.mono{font-family:var(--mono)}
+.muted{color:var(--muted)}
+
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;
+  background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.path{flex:1;font-family:var(--mono);font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.path span{color:var(--accent)}
+.prog{font-family:var(--mono);font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.iconbtn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer}
+.iconbtn svg{width:19px;height:19px}
+
+main{max-width:720px;margin:0 auto;padding:20px 16px 80px}
+.hero{border-radius:24px;padding:26px 22px;color:#fff;background:linear-gradient(135deg,#0f766e,#1e3a8a 75%);margin-bottom:18px;box-shadow:var(--shadow)}
+.hero .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.hero h1{font-family:var(--serif);font-size:32px;font-weight:600;margin:8px 0 10px}
+.hero p{margin:0;opacity:.92}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero .meta span{font-family:var(--mono);font-size:12px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.16)}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:14px;box-shadow:var(--shadow)}
+.label{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.label::before{content:"// ";color:var(--accent)}
+.goals{margin:0;padding-left:20px}
+.goals li{margin:4px 0}
+.disclaimer{font-size:14px;background:var(--warn-soft);border-radius:16px;padding:12px 14px;margin-bottom:18px}
+
+.toc a{display:flex;gap:12px;align-items:center;padding:10px 4px;text-decoration:none;color:var(--text);border-bottom:1px solid var(--line)}
+.toc a:last-child{border-bottom:0}
+.toc .n{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:13px;background:var(--surface2);color:var(--muted)}
+.toc a.done .n{background:var(--ok);color:#06210f}
+.toc small{display:block;color:var(--muted);font-size:13px}
+
+.chapter{margin-top:30px}
+.ch-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.ch-num{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-family:var(--mono);font-weight:700;background:var(--accent);color:var(--accent-ink)}
+.ch-head h2{font-family:var(--serif);font-size:25px;font-weight:600}
+.ch-head p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.prose p{margin:0 0 12px}
+.prose b{font-weight:600}
+.case{border-left:4px solid var(--quote);background:var(--quote-soft);border-radius:0 16px 16px 0;padding:14px 16px;margin:16px 0}
+.case .label::before{color:var(--quote)}
+.case h3{font-family:var(--serif);font-size:18px;margin-bottom:6px}
+.study{border:1px solid var(--line);background:var(--surface2);border-radius:16px;padding:14px 16px;margin:16px 0}
+.study h3{font-size:16px;margin-bottom:6px}
+.study .cite{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:8px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+.fact{background:var(--surface2);border-radius:14px;padding:12px}
+.fact b{display:block;font-family:var(--mono);font-size:22px;color:var(--accent)}
+.fact span{font-size:13px;color:var(--muted)}
+.take{background:var(--accent-soft);border-radius:16px;padding:14px 16px;margin:16px 0}
+.take ul{margin:6px 0 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.tablewrap{overflow-x:auto}
+
+.quiz{margin-top:18px}
+.q{margin-bottom:16px}
+.q p{font-weight:600;margin:0 0 8px}
+.opt{display:block;width:100%;text-align:left;padding:12px 14px;margin:8px 0;border-radius:14px;border:2px solid var(--line);background:var(--surface);cursor:pointer;transition:transform .1s,border-color .2s,background .2s}
+.opt:active{transform:scale(.985)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--err);background:var(--err-soft);animation:shake .35s}
+@keyframes shake{25%,75%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+.why{font-size:14.5px;border-radius:12px;padding:10px 12px;background:var(--surface2);margin-top:4px}
+
+.refs{font-size:14px;margin:0;padding-left:20px}
+.refs li{margin:6px 0}
+.gloss{display:grid;gap:8px}
+.gloss div{background:var(--surface2);border-radius:14px;padding:10px 12px;font-size:14.5px}
+.gloss b{font-family:var(--mono);font-size:13.5px}
+footer{text-align:center;font-size:13px;color:var(--muted);margin-top:30px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="iconbtn" href="../" aria-label="Zurück zur Academy" title="Zur Coding Academy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <div class="path"><span>~/</span>med/ki-in-der-medizin</div>
+  <span class="prog" id="prog">0/0</span>
+  <button class="iconbtn" id="theme" aria-label="Hell oder dunkel umschalten"></button>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="kicker">Coding Academy · Med-Modul</div>
+    <h1>KI in der Medizin</h1>
+    <p>Was künstliche Intelligenz in Diagnostik, Klinik und Forschung heute leistet, wo sie gescheitert ist und was die Studienlage wirklich zeigt.</p>
+    <div class="meta"><span>7 Kapitel</span><span>ca. 90 Min.</span><span>Studien bis 2026</span><span>Quiz je Kapitel</span></div>
+  </section>
+
+  <div class="disclaimer"><b>Hinweis:</b> Dieses Modul dient der Bildung. Es ist keine medizinische Beratung und ersetzt keine ärztliche Einschätzung.</div>
+
+  <section class="card">
+    <div class="label">Lernziele</div>
+    <ul class="goals">
+      <li>Du kannst erklären, wie medizinische KI lernt und wie man ihre Güte misst.</li>
+      <li>Du kennst zentrale Studien zu Bildgebung, Frühwarnsystemen, Sprachmodellen und Wirkstoffforschung.</li>
+      <li>Du verstehst, warum Modelle im Labor glänzen und im Klinikalltag scheitern können.</li>
+      <li>Du kannst Risiken wie Bias, Automation Bias und fehlende Validierung benennen und kennst den regulatorischen Rahmen in der EU.</li>
+    </ul>
+  </section>
+
+  <nav class="card toc" id="toc" aria-label="Kapitel"></nav>
+
+  <div id="chapters"></div>
+
+  <section class="chapter" id="glossar">
+    <div class="ch-head"><div class="ch-num">A–Z</div><div><h2>Glossar</h2><p>Die wichtigsten Begriffe kompakt.</p></div></div>
+    <div class="gloss" id="gloss"></div>
+  </section>
+
+  <footer><a href="../">← Zurück zur Coding Academy</a><br><br>Coding Academy · Med-Modul · Stand Dezember 2026<br>Alle Studienangaben mit Quelle im jeweiligen Kapitel.</footer>
+</main>
+
+<script>
+/* ================================================================
+   INHALTE
+   ================================================================ */
+const PM = q => "https://pubmed.ncbi.nlm.nih.gov/?term=" + encodeURIComponent(q);
+
+const CHAPTERS = [
+{
+  id:"grundlagen", title:"Wie medizinische KI lernt – und wie man sie prüft", sub:"Daten, Messgrößen und die wichtigste Lektion: Validierung",
+  body:`
+  <p>Die meisten medizinischen KI-Systeme beruhen auf <b>überwachtem Lernen</b>: Ein Modell sieht zehntausende Beispiele mit bekannter Antwort, etwa Röntgenbilder mit der Diagnose „Lungenentzündung ja/nein“, und lernt Muster, die die Antwort vorhersagen. Moderne Systeme nutzen dafür meist <b>tiefe neuronale Netze</b>, bei Bildern vor allem <b>Convolutional Neural Networks</b> (CNNs).</p>
+  <p>Ob ein Modell taugt, misst man mit klinischen Kennzahlen. Die <b>Sensitivität</b> gibt an, welcher Anteil der Kranken erkannt wird. Die <b>Spezifität</b> gibt an, welcher Anteil der Gesunden korrekt als gesund eingestuft wird. Die <b>AUC</b> (Fläche unter der ROC-Kurve) fasst zusammen, wie gut ein Modell Kranke von Gesunden trennt: 0,5 entspricht Raten, 1,0 ist perfekt.</p>
+  <p>Entscheidend ist <b>wo</b> gemessen wird. Ein Modell, das auf Daten des eigenen Krankenhauses getestet wird (interne Validierung), schneidet fast immer besser ab als in fremden Kliniken (externe Validierung). Die Evidenz steigt in Stufen: rückblickende Daten → prospektiver Einsatz → randomisierte kontrollierte Studie (RCT). Nur wenige KI-Systeme haben die letzte Stufe erreicht.</p>`,
+  cases:[{
+    label:"Fallgeschichte", title:"Das Modell, das Krankenhäuser statt Lungenentzündungen erkannte",
+    text:`Ein Team um John Zech trainierte 2018 neuronale Netze auf über 150.000 Thorax-Röntgenbildern aus drei US-Kliniksystemen, um Lungenentzündungen zu erkennen. Dann stellten die Forschenden eine unbequeme Frage: Kann das Netz auch erkennen, <i>aus welchem Krankenhaus</i> ein Bild stammt? Die Antwort war ja, mit über 99 % Genauigkeit bei zwei der drei Kliniken, und es konnte sogar Notaufnahme von Station unterscheiden. Da die Kliniken unterschiedlich viele Lungenentzündungen hatten, konnte das Modell einen Teil seiner Treffsicherheit schlicht über die Herkunft des Bildes „erschummeln“. In fremden Kliniken fiel die Leistung in den meisten Vergleichen ab. Dieses Phänomen heißt <b>Shortcut Learning</b>: Das Modell lernt eine Abkürzung statt der Krankheit.`
+  }],
+  studies:[{
+    title:"Zech et al. (2018), PLOS Medicine",
+    text:"Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs. Datenquellen: NIH Clinical Center, Mount Sinai, Indiana University. Ein gemeinsam trainiertes Modell erreichte intern eine AUC von 0,93, auf externen Daten 0,82.",
+    q:"Zech Badgeley pneumonia chest radiographs generalization 2018"
+  }],
+  take:["Hohe Genauigkeit im Labor beweist noch keinen Nutzen am Patienten.","Externe Validierung und prospektive Studien sind der Goldstandard.","Frag immer: Was genau hat das Modell gelernt?"],
+  terms:["Sensitivität","Spezifität","AUC","Externe Validierung","Shortcut Learning"],
+  quiz:[
+    {q:"Ein Modell erreicht eine AUC von 0,5. Was bedeutet das?",a:["Es trennt Kranke und Gesunde nicht besser als Zufall","Es ist zu 50 % fehlerfrei","Es ist perfekt"],c:0,why:"Eine AUC von 0,5 entspricht dem Werfen einer Münze."},
+    {q:"Was zeigte die Studie von Zech et al. 2018?",a:["Modelle können sich an der Herkunftsklinik statt an der Krankheit orientieren","KI erkennt Lungenentzündungen immer besser als Ärzte","Röntgenbilder sind für KI ungeeignet"],c:0,why:"Das Netz erkannte die Herkunftsklinik fast perfekt und nutzte das als Abkürzung."},
+    {q:"Welche Evidenzstufe ist am stärksten?",a:["Randomisierte kontrollierte Studie","Rückblickende Auswertung eigener Daten","Herstellerangaben"],c:0,why:"Nur ein RCT kann den Nutzen sauber von Zufall und Störfaktoren trennen."}
+  ]
+},
+{
+  id:"bildgebung", title:"Bildgebende Diagnostik", sub:"Augenheilkunde, Dermatologie, Radiologie",
+  body:`
+  <p>Bilder sind das Feld, in dem medizinische KI am weitesten ist. 2016 zeigten Gulshan und Kollegen von Google im <i>JAMA</i>, dass ein neuronales Netz auf Fotos des Augenhintergrunds eine behandlungsbedürftige <b>diabetische Retinopathie</b> mit einer Sensitivität und Spezifität auf dem Niveau von Augenärzten erkennen kann. 2017 berichteten Esteva et al. in <i>Nature</i> Ähnliches für Hautkrebs auf Fotos.</p>
+  <p>Den regulatorischen Durchbruch markiert <b>IDx-DR</b>: Im April 2018 ließ die US-Arzneimittelbehörde FDA erstmals ein KI-System zu, das <b>autonom</b> eine Diagnose stellt, also ohne dass ein Facharzt das Bild zusätzlich befundet. Grundlage war eine prospektive Studie in Hausarztpraxen (Abràmoff et al. 2018).</p>
+  <p>Die bislang stärkste Evidenz stammt aus der Brustkrebs-Früherkennung. Die schwedische <b>MASAI-Studie</b> ist eine randomisierte Studie mit über 100.000 Frauen: In der einen Gruppe sortierte eine KI die Mammografien nach Risiko vor und markierte Auffälligkeiten, in der anderen befundeten wie üblich zwei Radiologen jedes Bild.</p>`,
+  facts:[["+20 %","mehr entdeckte Karzinome mit KI (6,1 vs. 5,1 pro 1.000), Zwischenanalyse 2023"],["−44 %","Befundungsaufwand für Radiologen"],["1,5 %","Falsch-Positiv-Rate in beiden Gruppen gleich"],["−12 %","Intervallkarzinome mit KI, Endergebnis 2026"]],
+  cases:[{
+    label:"Fallgeschichte", title:"Thailand: Wenn ein exzellentes Modell auf echte Kliniken trifft",
+    text:`Nach den starken Laborwerten brachte Google sein Retinopathie-Modell in elf Kliniken im ländlichen Thailand. Die Forschenden um Emma Beede beobachteten den Alltag und berichteten 2020 offen über Probleme: Nur zwei Kliniken hatten einen abdunkelbaren Raum, sodass viele Fotos zu dunkel oder unscharf waren. Das System lehnte solche Bilder ab, und Patientinnen und Patienten mussten für einen neuen Termin in eine Augenklinik, oft weit entfernt. Langsames Internet machte jeden Upload zur Wartezeit, bei einem Ausfall halbierte sich an einem Tag die Zahl der Untersuchungen. Pflegekräfte waren frustriert, manche rieten Patienten sogar von der Teilnahme ab. Die Lehre: Ein Modell ist nur so gut wie der Ablauf, in den es eingebettet ist.`
+  },{
+    label:"Fallgeschichte", title:"Der Hautstift als Krebsmerkmal",
+    text:`Winkler und Kollegen testeten 2019 ein zugelassenes Dermatologie-Netz mit Bildern von Muttermalen, die Ärzte vor einer Untersuchung mit chirurgischem Hautmarker umkreist hatten. Mit Markierung stufte das System gutartige Muttermale deutlich häufiger als bösartig ein. Das Netz hatte gelernt, dass verdächtige Läsionen in den Trainingsdaten oft markiert waren, ein weiteres Beispiel für Shortcut Learning.`
+  }],
+  studies:[
+    {title:"Gulshan et al. (2016), JAMA",text:"Development and validation of a deep learning algorithm for detection of diabetic retinopathy in retinal fundus photographs.",q:"Gulshan deep learning diabetic retinopathy fundus 2016"},
+    {title:"Abràmoff et al. (2018), npj Digital Medicine",text:"Pivotal trial of an autonomous AI-based diagnostic system for detection of diabetic retinopathy in primary care offices. Grundlage der FDA-Zulassung von IDx-DR.",q:"Abramoff pivotal trial autonomous AI diabetic retinopathy primary care"},
+    {title:"Lång et al. (2023), Lancet Oncology; Endergebnis The Lancet (2026)",text:"MASAI: KI-gestütztes Screening vs. Doppelbefundung. Mehr entdeckte Karzinome bei 44 % weniger Befundungsaufwand und gleicher Falsch-Positiv-Rate; im Endergebnis weniger Intervallkarzinome in der KI-Gruppe.",q:"Lång MASAI artificial intelligence mammography screening randomised"},
+    {title:"Beede et al. (2020), CHI Conference",text:"A human-centered evaluation of a deep learning system deployed in clinics for the detection of diabetic retinopathy.",q:"",url:"https://research.google/pubs/a-human-centered-evaluation-of-a-deep-learning-system-deployed-in-clinics-for-the-detection-of-diabetic-retinopathy/"}
+  ],
+  take:["In der Bildgebung erreicht KI teils fachärztliches Niveau.","MASAI zeigt: KI kann Fachkräfte entlasten, ohne mehr Fehlalarme zu erzeugen.","Der Einsatzort (Licht, Internet, Abläufe) entscheidet über den realen Nutzen."],
+  terms:["Autonome KI","Diabetische Retinopathie","Doppelbefundung","Intervallkarzinom"],
+  quiz:[
+    {q:"Was war das Besondere an der FDA-Zulassung von IDx-DR 2018?",a:["Erstes autonomes KI-Diagnosesystem ohne zusätzliche Facharztbefundung","Erste Zulassung eines Röntgengeräts","Es war ein Sprachmodell"],c:0,why:"IDx-DR darf das Ergebnis selbst liefern, ein Facharzt muss das Bild nicht nochmals befunden."},
+    {q:"Warum ist MASAI so bedeutsam?",a:["Es ist eine große randomisierte Studie im echten Screening","Es testete nur 100 Bilder","Die KI arbeitete komplett ohne Radiologen"],c:0,why:"Randomisierung mit über 100.000 Frauen im Regelbetrieb liefert starke Evidenz."},
+    {q:"Was lehrt der Einsatz in Thailand?",a:["Abläufe, Licht und Internet entscheiden über den Nutzen","Die KI war schlecht trainiert","Pflegekräfte brauchen keine Schulung"],c:0,why:"Das Modell war gut, die Umgebung passte nicht zu seinen Anforderungen."}
+  ]
+},
+{
+  id:"vorhersage", title:"Frühwarnsysteme im Krankenhaus", sub:"Sepsis als Lehrstück: ein Erfolg und ein Fehlschlag",
+  body:`
+  <p>Sepsis, eine lebensbedrohliche Fehlreaktion des Körpers auf eine Infektion, ist ein klassisches Ziel für Vorhersagemodelle: Je früher Antibiotika gegeben werden, desto besser die Überlebenschancen. Modelle werten laufend Vitalwerte, Laborwerte und Notizen aus der elektronischen Patientenakte aus und schlagen Alarm.</p>
+  <p>Zwei Systeme zeigen, wie unterschiedlich das ausgehen kann. Das <b>Epic Sepsis Model</b> war in Hunderten US-Kliniken im Einsatz, weil es im Klinik-Softwaresystem Epic mitgeliefert wurde. Eine unabhängige Prüfung der University of Michigan fiel ernüchternd aus. Das System <b>TREWS</b> der Johns Hopkins University dagegen wurde prospektiv in fünf Kliniken getestet, mit messbarem Effekt auf die Sterblichkeit.</p>`,
+  facts:[["0,63","AUC des Epic Sepsis Model in der unabhängigen Prüfung"],["67 %","der Sepsis-Fälle wurden vom Epic-Modell nicht erkannt"],["18 %","aller Krankenhausaufenthalte lösten einen Epic-Alarm aus"],["14,6 vs. 19,2 %","Sterblichkeit mit vs. ohne rasch bestätigten TREWS-Alarm"]],
+  cases:[{
+    label:"Fallgeschichte", title:"Wenn der Alarm zum Hintergrundrauschen wird",
+    text:`Wong und Kollegen werteten 2021 rund 38.000 Krankenhausaufenthalte aus. Das Epic-Modell schlug bei fast jedem fünften Aufenthalt Alarm, erkannte aber nur ein Drittel der tatsächlichen Sepsis-Fälle. Die Autoren warnten vor <b>Alarm-Müdigkeit</b>: Wer ständig Fehlalarme sieht, reagiert irgendwann auch auf echte nicht mehr. Bei TREWS war der Ablauf anders: Ärztinnen und Pflegekräfte mussten den Alarm aktiv prüfen und bestätigen. Patienten, deren Alarm innerhalb von drei Stunden bestätigt wurde, hatten eine adjustiert um 3,3 Prozentpunkte niedrigere Sterblichkeit. Wichtig: Es war eine Beobachtungsstudie, keine Randomisierung.`
+  }],
+  studies:[
+    {title:"Wong et al. (2021), JAMA Internal Medicine",text:"External validation of a widely implemented proprietary sepsis prediction model in hospitalized patients. 27.697 Patienten, 38.455 Aufenthalte.",q:"Wong external validation widely implemented proprietary sepsis prediction model"},
+    {title:"Adams et al. (2022), Nature Medicine",text:"Prospective, multi-site study of patient outcomes after implementation of the TREWS machine learning-based early warning system for sepsis. Fünf Kliniken, 6.877 Patienten.",q:"Adams prospective multi-site TREWS sepsis early warning"}
+  ],
+  take:["Ein Modell kann weit verbreitet und trotzdem schwach sein.","Herstellerangaben ersetzen keine unabhängige Prüfung.","Der Nutzen entsteht durch Modell plus Ablauf: Wer prüft den Alarm, wer handelt?"],
+  terms:["Sepsis","Alarm-Müdigkeit","Prospektive Studie"],
+  quiz:[
+    {q:"Was zeigte die unabhängige Prüfung des Epic Sepsis Model?",a:["Schwache Trennschärfe und viele verpasste Fälle","Es war besser als alle Ärzte","Es wurde nie eingesetzt"],c:0,why:"AUC 0,63, zwei Drittel der Sepsis-Fälle wurden verpasst."},
+    {q:"Was unterschied TREWS im Ablauf?",a:["Alarme wurden von Fachkräften aktiv geprüft und bestätigt","Es gab gar keine Alarme","Es entschied selbst über Antibiotika"],c:0,why:"Die Bestätigung durch Menschen band das System in die Versorgung ein."},
+    {q:"Warum ist bei TREWS trotzdem Vorsicht geboten?",a:["Es war eine Beobachtungsstudie, keine randomisierte Studie","Es wurde nur an einem Patienten getestet","Die Daten sind geheim"],c:0,why:"Ohne Randomisierung können andere Faktoren den Unterschied mit erklären."}
+  ]
+},
+{
+  id:"sprachmodelle", title:"Sprachmodelle in der Klinik", sub:"Von Prüfungsfragen zur Dokumentation",
+  body:`
+  <p>Große Sprachmodelle (<b>LLMs</b>) wie GPT-4, Gemini oder Claude können medizinische Texte verstehen und erzeugen. Googles <b>Med-PaLM</b> war 2022/23 das erste Modell, das im Stil der US-Approbationsprüfung (USMLE) die Bestehensgrenze übertraf (Singhal et al., <i>Nature</i> 2023). Seither erreichen allgemeine Modelle in solchen Prüfungen Werte weit über dem Durchschnitt von Medizinstudierenden.</p>
+  <p>Prüfungen sind aber nicht Praxis. Spannender ist, was passiert, wenn Ärztinnen und Ärzte KI im Alltag nutzen. Bislang am weitesten verbreitet sind <b>Ambient Scribes</b>: Systeme, die das Arzt-Patienten-Gespräch mithören und daraus einen Entwurf für die Dokumentation erstellen. Sie sollen die Zeit am Bildschirm verringern, die viele Ärzte als Hauptgrund für Erschöpfung nennen.</p>
+  <p>Das größte Risiko ist die <b>Halluzination</b>: Sprachmodelle formulieren auch falsche Aussagen flüssig und überzeugend. In der Medizin muss deshalb jede Ausgabe von Fachpersonal geprüft werden.</p>`,
+  facts:[["76 %","Diagnose-Score von Ärzten mit GPT-4"],["74 %","Diagnose-Score von Ärzten ohne GPT-4"],["92 %","Score von GPT-4 allein"],["50","teilnehmende Ärztinnen und Ärzte"]],
+  cases:[{
+    label:"Fallgeschichte", title:"Die KI war besser, aber die Ärzte mit KI nicht",
+    text:`2024 ließen Ethan Goh und Kollegen (Stanford, Beth Israel Deaconess u. a.) 50 Ärztinnen und Ärzte schwierige Fallvignetten lösen. Die Hälfte durfte GPT-4 nutzen, die andere nur übliche Quellen. Ergebnis: Mit KI schnitten sie kaum besser ab, der Unterschied war nicht signifikant. GPT-4 <i>allein</i> erzielte dagegen deutlich höhere Werte. Eine mögliche Erklärung: Viele nutzten das Modell wie eine Suchmaschine und hielten an ihrer ersten Einschätzung fest, wenn die KI widersprach. Die Studie zeigt, dass der Nutzen nicht nur vom Modell abhängt, sondern davon, wie Menschen mit ihm arbeiten. Allerdings: Fallvignetten sind nicht der Klinikalltag.`
+  }],
+  studies:[
+    {title:"Singhal et al. (2023), Nature",text:"Large language models encode clinical knowledge. Einführung von Med-PaLM und des Benchmarks MultiMedQA.",q:"Singhal large language models encode clinical knowledge"},
+    {title:"Goh et al. (2024), JAMA Network Open",text:"Large language model influence on diagnostic reasoning: a randomized clinical trial. 26 Fachärzte, 24 Assistenzärzte.",q:"Goh large language model influence on diagnostic reasoning randomized clinical trial"}
+  ],
+  take:["Prüfungsleistung ist kein Beleg für klinischen Nutzen.","Der Umgang mit der KI (Workflow, Schulung) ist mindestens so wichtig wie das Modell.","Jede KI-Ausgabe in der Medizin braucht eine fachliche Prüfung."],
+  terms:["LLM","Halluzination","Ambient Scribe","Fallvignette"],
+  quiz:[
+    {q:"Was zeigte die Studie von Goh et al. 2024?",a:["Ärzte mit GPT-4 waren kaum besser, GPT-4 allein schon","Ärzte waren immer besser als GPT-4","GPT-4 durfte nicht verwendet werden"],c:0,why:"Der Unterschied mit vs. ohne KI war nicht signifikant, die KI allein lag vorn."},
+    {q:"Was ist eine Halluzination?",a:["Eine überzeugend formulierte, aber falsche Ausgabe","Ein Bildfehler im Röntgengerät","Ein Datenschutzverstoß"],c:0,why:"Sprachmodelle erzeugen plausible Sätze, auch wenn der Inhalt nicht stimmt."}
+  ]
+},
+{
+  id:"forschung", title:"KI in der biomedizinischen Forschung", sub:"Proteine, Antibiotika und Medikamente",
+  body:`
+  <p>Abseits der Klinik verändert KI die Grundlagenforschung. Das bekannteste Beispiel ist <b>AlphaFold</b> von Google DeepMind: Es sagt aus der Aminosäuresequenz die dreidimensionale Struktur eines Proteins voraus, ein Problem, an dem die Biologie seit den 1970er-Jahren arbeitete. Die Veröffentlichung von Jumper et al. in <i>Nature</i> (2021) wurde zu einem der meistzitierten Fachartikel der letzten Jahre. 2024 erhielten Demis Hassabis und John Jumper dafür gemeinsam mit David Baker den <b>Nobelpreis für Chemie</b>.</p>
+  <p>Strukturen zu kennen beschleunigt die Suche nach Wirkstoffen. KI wird inzwischen über die gesamte Kette eingesetzt: Zielstrukturen finden, Moleküle entwerfen, Eigenschaften vorhersagen. Die entscheidende Hürde bleibt aber die klinische Prüfung am Menschen, und die lässt sich nicht abkürzen.</p>`,
+  cases:[{
+    label:"Fallgeschichte", title:"Halicin: ein Antibiotikum, benannt nach HAL",
+    text:`2020 trainierte ein Team um Jonathan Stokes und James Collins am MIT ein Netz darauf, Moleküle zu erkennen, die Bakterien hemmen. In einer Sammlung bekannter Wirkstoffe stieß es auf eine Substanz, die zuvor als Diabetes-Medikament untersucht worden war und strukturell kaum Ähnlichkeit mit gängigen Antibiotika hatte. Im Labor tötete sie viele resistente Keime ab, darunter <i>Acinetobacter baumannii</i> und <i>Clostridioides difficile</i>. Die Forschenden nannten sie <b>Halicin</b>, nach dem Computer HAL aus „2001: Odyssee im Weltraum“. Anschließend durchsuchte das Modell in wenigen Tagen über 100 Millionen Moleküle. 2023 fand eine verwandte Gruppe auf ähnlichem Weg <b>Abaucin</b>, das gezielt gegen <i>A. baumannii</i> wirkt. Beide Substanzen sind noch keine zugelassenen Medikamente.`
+  },{
+    label:"Fallgeschichte", title:"Rentosertib: von der KI-Idee bis in die Phase-II-Studie",
+    text:`Das Unternehmen Insilico Medicine nutzte generative KI, um sowohl ein neues Zielprotein (TNIK) für die idiopathische Lungenfibrose zu identifizieren als auch ein passendes Molekül zu entwerfen. 2025 erschienen in <i>Nature Medicine</i> die Ergebnisse einer randomisierten Phase-IIa-Studie mit 71 Patienten über 12 Wochen. In der höchsten Dosis stieg die Lungenfunktion (FVC) im Mittel um rund 98 ml, unter Placebo sank sie um rund 20 ml, bei vergleichbarer Verträglichkeit. Das ist ein vielversprechendes, aber frühes Ergebnis: Kleine Studie, kurze Dauer, größere Studien stehen aus.`
+  }],
+  studies:[
+    {title:"Jumper et al. (2021), Nature",text:"Highly accurate protein structure prediction with AlphaFold.",q:"Jumper highly accurate protein structure prediction AlphaFold"},
+    {title:"Stokes et al. (2020), Cell",text:"A deep learning approach to antibiotic discovery.",q:"Stokes deep learning approach to antibiotic discovery"},
+    {title:"Liu et al. (2023), Nature Chemical Biology",text:"Deep learning-guided discovery of an antibiotic targeting Acinetobacter baumannii.",q:"Liu deep learning-guided discovery antibiotic Acinetobacter baumannii"},
+    {title:"Xu et al. (2025), Nature Medicine",text:"A generative AI-discovered TNIK inhibitor for idiopathic pulmonary fibrosis: a randomized phase 2a trial.",q:"generative AI-discovered TNIK inhibitor idiopathic pulmonary fibrosis phase 2a"}
+  ],
+  take:["KI beschleunigt Hypothesen, ersetzt aber keine klinische Studie.","AlphaFold zeigt, dass KI jahrzehntealte Grundlagenprobleme lösen kann.","„KI-entdeckt“ heißt nicht „zugelassen“: Phase und Studiengröße prüfen."],
+  terms:["Proteinfaltung","Wirkstoffkandidat","Phase-II-Studie","Generative KI"],
+  quiz:[
+    {q:"Wofür erhielten Hassabis und Jumper 2024 den Chemie-Nobelpreis?",a:["Vorhersage von Proteinstrukturen mit AlphaFold","Ein KI-Röntgengerät","Ein Sprachmodell für Ärzte"],c:0,why:"AlphaFold löste das Problem der Proteinstrukturvorhersage in großem Maßstab."},
+    {q:"Wie ist der Stand von Halicin?",a:["Vielversprechend im Labor, aber kein zugelassenes Medikament","Seit 2021 in Apotheken","Wurde widerlegt"],c:0,why:"Zwischen Laborbefund und Zulassung liegen viele Jahre klinischer Prüfung."},
+    {q:"Was ist bei der Rentosertib-Studie die wichtigste Einschränkung?",a:["Klein und kurz, größere Studien fehlen noch","Es gab keine Placebo-Gruppe","Sie war nicht veröffentlicht"],c:0,why:"71 Patienten über 12 Wochen sind ein früher Wirksamkeitshinweis, kein Beweis."}
+  ]
+},
+{
+  id:"ethik", title:"Bias, Vertrauen und Verantwortung", sub:"Wenn Algorithmen Ungleichheit verstärken",
+  body:`
+  <p>KI lernt aus Daten, und Daten spiegeln die Welt mit ihren Ungleichheiten. Wird ein Modell auf verzerrten Daten trainiert oder auf das falsche Ziel optimiert, entsteht <b>algorithmischer Bias</b>.</p>
+  <p>Ein zweites Risiko liegt beim Menschen: <b>Automation Bias</b> ist die Neigung, einer Maschine zu folgen, auch wenn sie irrt. Dratsch et al. zeigten 2023 in <i>Radiology</i>, dass Radiologen bei Mammografien deutlich schlechter urteilten, wenn ihnen eine absichtlich falsche KI-Einschätzung vorgelegt wurde, besonders weniger erfahrene.</p>
+  <p>Und schließlich die Frage der Erwartungen. IBM vermarktete „Watson for Oncology“ ab Mitte der 2010er-Jahre als Durchbruch in der Krebstherapie. Ein Pilotprojekt am MD Anderson Cancer Center wurde nach einem kritischen Prüfbericht 2017 beendet, nachdem rund 62 Millionen US-Dollar ausgegeben worden waren. Interne Dokumente, über die STAT News 2018 berichtete, beschrieben Therapieempfehlungen als teils „unsicher und falsch“. Ein Grund: Das System war teils mit hypothetischen statt echten Patientenfällen trainiert worden.</p>`,
+  facts:[["17,7 %","Anteil schwarzer Patienten, die der Algorithmus für Zusatzbetreuung auswählte"],["46,5 %","Anteil nach Korrektur des Bias"]],
+  cases:[{
+    label:"Fallgeschichte", title:"Kosten sind nicht gleich Krankheit",
+    text:`Ziad Obermeyer und Kollegen untersuchten 2019 in <i>Science</i> einen kommerziellen Algorithmus, mit dem US-Krankenhäuser und Versicherer Millionen Patienten für intensivere Betreuungsprogramme auswählten. Das Modell sagte voraus, wer künftig hohe <b>Gesundheitskosten</b> verursachen würde, als Stellvertreter für hohen Behandlungsbedarf. Doch für schwarze Patientinnen und Patienten wurde bei gleicher Krankheitslast im Schnitt weniger Geld ausgegeben, etwa wegen schlechteren Zugangs zur Versorgung. Folge: Bei gleichem Risikowert waren schwarze Patienten deutlich kränker als weiße. Würde man den Bias beheben, stiege der Anteil schwarzer Patienten im Programm von 17,7 % auf 46,5 %. Die Forschenden arbeiteten anschließend mit dem Hersteller an einer Korrektur. Der Fehler lag nicht im Code, sondern in der Wahl der Zielgröße.`
+  }],
+  studies:[
+    {title:"Obermeyer et al. (2019), Science",text:"Dissecting racial bias in an algorithm used to manage the health of populations.",q:"Obermeyer dissecting racial bias algorithm health of populations"},
+    {title:"Dratsch et al. (2023), Radiology",text:"Automation bias in mammography: the impact of artificial intelligence BI-RADS suggestions on reader performance.",q:"Dratsch automation bias mammography BI-RADS suggestions reader performance"},
+    {title:"Winkler et al. (2019), JAMA Dermatology",text:"Association between surgical skin markings in dermoscopic images and diagnostic performance of a deep learning CNN for melanoma recognition.",q:"Winkler surgical skin markings dermoscopic images convolutional neural network melanoma"}
+  ],
+  take:["Die Zielgröße eines Modells ist eine ethische Entscheidung.","Menschen neigen dazu, der KI zu folgen, auch wenn sie irrt.","Marketing-Versprechen ersetzen keine Studien."],
+  terms:["Algorithmischer Bias","Proxy-Variable","Automation Bias"],
+  quiz:[
+    {q:"Woher kam der Bias im Algorithmus aus der Obermeyer-Studie?",a:["Er sagte Kosten statt Krankheitslast voraus","Er nutzte die Hautfarbe als Eingabe","Er war zufällig"],c:0,why:"Kosten waren ein verzerrter Stellvertreter für Bedarf."},
+    {q:"Was beschreibt Automation Bias?",a:["Die Neigung, einer Maschine auch bei Fehlern zu folgen","Ein Fehler im Röntgengerät","Zu langsame Computer"],c:0,why:"Besonders weniger Erfahrene übernahmen falsche KI-Vorschläge."}
+  ]
+},
+{
+  id:"regulierung", title:"Regulierung & Ausblick", sub:"EU, USA und Deutschland",
+  body:`
+  <p>KI zur Diagnose oder Therapie ist in der EU in der Regel ein <b>Medizinprodukt</b> und braucht eine Konformitätsbewertung nach der <b>Medizinprodukteverordnung (MDR)</b> mit CE-Kennzeichnung. Hinzu kommt die <b>KI-Verordnung (AI Act)</b>, die seit August 2024 in Kraft ist und schrittweise gilt: KI in Medizinprodukten zählt meist als <b>Hochrisiko-KI</b>, mit Pflichten zu Datenqualität, Dokumentation, Transparenz und menschlicher Aufsicht. Diese Pflichten greifen für regulierte Produkte wie Medizinprodukte nach heutigem Stand ab August 2027.</p>
+  <p>In den USA führt die FDA eine öffentliche Liste KI-gestützter Medizinprodukte. Sie umfasst inzwischen weit über 1.000 Einträge, der größte Teil aus der Radiologie. In Deutschland gibt es seit 2020 <b>Digitale Gesundheitsanwendungen (DiGA)</b>: Apps auf Rezept, die das BfArM prüft und die Krankenkassen erstatten.</p>`,
+  table:{head:["Ebene","Regelwerk","Was es verlangt"],rows:[
+    ["EU","MDR","Sicherheit, klinische Bewertung, CE-Kennzeichnung"],
+    ["EU","AI Act","Risikomanagement, Datenqualität, Protokollierung, menschliche Aufsicht bei Hochrisiko-KI"],
+    ["EU","DSGVO","Gesundheitsdaten sind besonders geschützt"],
+    ["USA","FDA","Zulassung bzw. Freigabe je nach Risikoklasse"],
+    ["Deutschland","DiGA-Verfahren","Nachweis eines positiven Versorgungseffekts für die Erstattung"]
+  ]},
+  cases:[],
+  studies:[],
+  take:["Medizinische KI ist reguliert wie ein Medizinprodukt, plus AI Act.","Für Gründer heißt das: Zulassung, klinische Evidenz und Datenschutz sind Teil des Geschäftsmodells, nicht Nebensache.","Die größten Chancen liegen heute dort, wo KI Fachkräfte entlastet (Screening, Dokumentation) statt sie zu ersetzen."],
+  terms:["MDR","AI Act","Hochrisiko-KI","DiGA"],
+  quiz:[
+    {q:"Wie stuft der AI Act KI in Medizinprodukten meist ein?",a:["Als Hochrisiko-KI","Als verbotene KI","Gar nicht"],c:0,why:"Wegen der möglichen Folgen für die Gesundheit gelten strengere Pflichten."},
+    {q:"Was ist eine DiGA?",a:["Eine geprüfte Gesundheits-App auf Rezept in Deutschland","Ein Röntgengerät","Ein US-Gesetz"],c:0,why:"DiGA werden vom BfArM geprüft und von den Kassen erstattet."}
+  ]
+}
+];
+
+const GLOSSARY = {
+  "AUC":"Fläche unter der ROC-Kurve. Maß dafür, wie gut ein Modell zwei Gruppen trennt (0,5 = Zufall, 1 = perfekt).",
+  "Sensitivität":"Anteil der Kranken, die ein Test richtig als krank erkennt.",
+  "Spezifität":"Anteil der Gesunden, die ein Test richtig als gesund einstuft.",
+  "Externe Validierung":"Prüfung eines Modells mit Daten aus anderen Einrichtungen als den Trainingsdaten.",
+  "Shortcut Learning":"Das Modell nutzt eine Abkürzung (z. B. Klinik-Markierungen) statt des eigentlichen Krankheitsmerkmals.",
+  "Autonome KI":"KI, die ein Ergebnis ohne zusätzliche Befundung durch eine Fachperson liefert.",
+  "Intervallkarzinom":"Brustkrebs, der zwischen zwei Screening-Runden entdeckt wird; ein Maß für übersehene Fälle.",
+  "Doppelbefundung":"Zwei Radiologen beurteilen jede Mammografie unabhängig voneinander.",
+  "Prospektive Studie":"Studie, die Daten nach vorne gerichtet im laufenden Betrieb erhebt.",
+  "RCT":"Randomisierte kontrollierte Studie: Zufällige Zuteilung zu Gruppen, Goldstandard der Evidenz.",
+  "Alarm-Müdigkeit":"Abstumpfung gegenüber Warnungen durch zu viele Fehlalarme.",
+  "LLM":"Großes Sprachmodell, trainiert auf riesigen Textmengen (z. B. GPT-4, Gemini, Claude).",
+  "Halluzination":"Überzeugend formulierte, aber falsche Ausgabe eines Sprachmodells.",
+  "Ambient Scribe":"KI, die Arzt-Patienten-Gespräche mithört und Dokumentationsentwürfe erstellt.",
+  "Proteinfaltung":"Die dreidimensionale Form, die eine Aminosäurekette annimmt. Bestimmt die Funktion des Proteins.",
+  "Phase-II-Studie":"Klinische Studie an Patienten zur ersten Prüfung von Wirksamkeit und Dosis.",
+  "Algorithmischer Bias":"Systematische Benachteiligung von Gruppen durch ein Modell.",
+  "Proxy-Variable":"Ersatzgröße für etwas schwer Messbares, z. B. Kosten statt Krankheitslast.",
+  "Automation Bias":"Neigung, automatisierten Empfehlungen auch bei Fehlern zu folgen.",
+  "MDR":"EU-Medizinprodukteverordnung, regelt Sicherheit und Leistung von Medizinprodukten.",
+  "AI Act":"EU-Verordnung über künstliche Intelligenz mit Pflichten je nach Risikostufe.",
+  "Hochrisiko-KI":"Kategorie im AI Act mit strengen Pflichten, u. a. für KI in Medizinprodukten.",
+  "DiGA":"Digitale Gesundheitsanwendung: geprüfte App auf Rezept in Deutschland."
+};
+
+/* ================================================================
+   APP
+   ================================================================ */
+const KEY = "medModul.v1";
+let S = { answered:{} };
+try { const r = localStorage.getItem(KEY); if (r) S = Object.assign(S, JSON.parse(r)); } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
+const $ = s => document.querySelector(s);
+
+function chapterHTML(c, i){
+  const n = String(i+1).padStart(2,"0");
+  const facts = c.facts ? `<div class="facts">${c.facts.map(([b,t])=>`<div class="fact"><b>${b}</b><span>${t}</span></div>`).join("")}</div>` : "";
+  const table = c.table ? `<div class="tablewrap"><table><thead><tr>${c.table.head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${c.table.rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
+  const cases = (c.cases||[]).map(x=>`<div class="case"><div class="label">${x.label}</div><h3>${x.title}</h3><p style="margin:0">${x.text}</p></div>`).join("");
+  const studies = (c.studies||[]).length ? `<div class="label" style="margin-top:20px">Studien im Fokus</div>` + c.studies.map(s=>`<div class="study"><h3>${s.title}</h3><div>${s.text}</div><div class="cite"><a href="${s.url||PM(s.q)}" target="_blank" rel="noopener">${s.url?"Zur Publikation":"In PubMed finden"} ↗</a></div></div>`).join("") : "";
+  const quiz = `<div class="card quiz"><div class="label">Quiz · Kapitel ${n}</div>${c.quiz.map((q,qi)=>{
+      const k=c.id+"-"+qi, done=S.answered[k];
+      return `<div class="q" data-k="${k}" data-c="${q.c}"><p>${q.q}</p>${q.a.map((a,ai)=>`<button class="opt ${done&&ai===q.c?"right":""}" data-i="${ai}">${a}</button>`).join("")}<div class="why" ${done?"":"hidden"}>${q.why}</div></div>`;}).join("")}</div>`;
+  return `<section class="chapter" id="${c.id}">
+    <div class="ch-head"><div class="ch-num">${n}</div><div><h2>${c.title}</h2><p>${c.sub}</p></div></div>
+    <div class="card prose">${c.body}${facts}${table}${cases}${studies}
+      <div class="take"><b>Das nimmst du mit</b><ul>${c.take.map(t=>`<li>${t}</li>`).join("")}</ul></div>
+    </div>${quiz}</section>`;
+}
+
+function render(){
+  $("#chapters").innerHTML = CHAPTERS.map(chapterHTML).join("");
+  $("#gloss").innerHTML = Object.keys(GLOSSARY).sort((a,b)=>a.localeCompare(b,"de")).map(k=>`<div><b>${k}</b> – ${GLOSSARY[k]}</div>`).join("");
+  document.querySelectorAll(".q").forEach(q=>{
+    q.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      if (S.answered[q.dataset.k]) return;
+      const right = +b.dataset.i === +q.dataset.c;
+      q.querySelectorAll(".opt").forEach(o=>o.classList.remove("wrong"));
+      if (right){ b.classList.add("right"); q.querySelector(".why").hidden=false; S.answered[q.dataset.k]=true; save(); updateProgress(); }
+      else { void b.offsetWidth; b.classList.add("wrong"); }
+    });
+  });
+  updateProgress();
+}
+
+function updateProgress(){
+  const total = CHAPTERS.reduce((n,c)=>n+c.quiz.length,0);
+  const done = Object.keys(S.answered).length;
+  $("#prog").textContent = `${done}/${total} Quiz`;
+  $("#toc").innerHTML = `<div class="label">Inhalt</div>` + CHAPTERS.map((c,i)=>{
+    const ok = c.quiz.every((_,qi)=>S.answered[c.id+"-"+qi]);
+    return `<a href="#${c.id}" class="${ok?"done":""}"><span class="n">${ok?"✓":String(i+1).padStart(2,"0")}</span><span>${c.title}<small>${c.sub}</small></span></a>`;
+  }).join("") + `<a href="#glossar"><span class="n">A–Z</span><span>Glossar</span></a>`;
+}
+
+/* Theme */
+const ICON = {
+  sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
+};
+const isDark = () => S.theme==="dark" || (!S.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+function applyTheme(){
+  if (S.theme) document.documentElement.setAttribute("data-theme", S.theme); else document.documentElement.removeAttribute("data-theme");
+  $("#theme").innerHTML = isDark()?ICON.sun:ICON.moon;
+  document.querySelector('meta[name="theme-color"]').content = isDark()?"#0b1020":"#f4f6fb";
+}
+$("#theme").onclick = () => { S.theme = isDark()?"light":"dark"; save(); applyTheme(); };
+
+applyTheme(); render();
+</script>
+</body>
+</html>

@@ -1,12 +1,10 @@
 # Coding Academy
 
-Dieser Branch (`main`) wird von **GitHub Pages** veröffentlicht:
+Dieser Branch (`main`) wird von **GitHub Pages** veröffentlicht, öffentlich und ohne Login:
 
-- **Version 2** (eine einzelne `index.html`): https://mclovin-ai-cpu.github.io/Coding-Academy-/
-- **Version 3** (fertig gebaute Dateien im Ordner `v3/`): https://mclovin-ai-cpu.github.io/Coding-Academy-/v3/
-- **Testversion** (Ordner `vtest/`, Quellcode auf Branch `Vtest-mobile`, eigener Speicher): https://mclovin-ai-cpu.github.io/Coding-Academy-/vtest/
+- **Aktuelle Version** (inkl. Kurse „Claude voll ausschöpfen“ und „AI Agents“): https://mclovin-ai-cpu.github.io/Coding-Academy-/
+- **Med-Modul „KI in der Medizin“** (Ordner `med/`, eine einzelne `index.html`): https://mclovin-ai-cpu.github.io/Coding-Academy-/med/
+- Ältere Stände: `v2/`, `v3/`, `vtest/`
 
-Den Quellcode von Version 3 findest du auf den Branches [`v3`](../../tree/v3) (Grundlage für die GitHub-Pages-Fassung) und [`vercel`](../../tree/vercel) (wird von Vercel automatisch gebaut).
-
-Der Ordner `v3/` wird nicht von Hand bearbeitet: Er entsteht mit `npm run build:pages` auf dem Branch `v3` (Ordner `out/`).
+Die Startseite ist ein statischer Build (`npm run build:pages`) des privaten Repos **Academy-App-** (Branch `main`), mit Verweis auf das Med-Modul. Die Vercel-Fassung bleibt davon unberührt.
 `.nojekyll` sorgt dafür, dass GitHub Pages den Ordner `_next/` mit ausliefert.
